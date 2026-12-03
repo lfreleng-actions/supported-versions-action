@@ -481,7 +481,7 @@ func (f *Fetcher) attempt(ctx context.Context, key string, r request, cond *cach
 			req.Header.Set("If-Modified-Since", cond.LastModified)
 		}
 	}
-	resp, err := f.client.Do(req)
+	resp, err := f.client.Do(req) //nolint:gosec // G704: URLs come from the catalog and the sources' own base URLs.
 	if err != nil {
 		if errors.Is(err, errRedirect) {
 			return Result{}, err

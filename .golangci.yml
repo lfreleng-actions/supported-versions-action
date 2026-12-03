@@ -91,6 +91,13 @@ linters:
       - path: "_test\\.go$"
         linters:
           - gosec
+      # pkg/constraint shares its name with go/build/constraint, which
+      # this module never imports. The package is public API, so a
+      # rename would break importers for no gain.
+      - path: "^pkg/constraint/"
+        linters:
+          - revive
+        text: "var-naming: avoid package names that conflict with Go standard"
 
 # The v2 schema moved formatting out of 'linters' into its own section.
 # Note that 'golangci-lint run' only reports formatter differences; it is

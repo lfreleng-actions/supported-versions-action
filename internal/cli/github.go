@@ -148,7 +148,7 @@ func (e *env) writeReportFile(rep versions.Report) (path string, err error) {
 	}
 	defer func() {
 		if err != nil {
-			_ = os.Remove(f.Name()) //nolint:errcheck // Best-effort cleanup.
+			_ = os.Remove(f.Name()) //nolint:errcheck,gosec // Best-effort cleanup; G703: CreateTemp chose the name.
 		}
 	}()
 	if _, err = f.Write(data); err != nil {
