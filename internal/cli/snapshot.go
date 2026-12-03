@@ -86,7 +86,7 @@ func writeAtomic(path string, data []byte) (err error) {
 	defer func() {
 		if err != nil {
 			_ = tmp.Close()           //nolint:errcheck // Already failing.
-			_ = os.Remove(tmp.Name()) //nolint:errcheck // Best-effort cleanup.
+			_ = os.Remove(tmp.Name()) //nolint:errcheck,gosec // Best-effort cleanup; G703: CreateTemp chose the name.
 		}
 	}()
 	// A committed data file, readable by everyone like the other catalog files.
@@ -99,5 +99,5 @@ func writeAtomic(path string, data []byte) (err error) {
 	if err = tmp.Close(); err != nil {
 		return err
 	}
-	return os.Rename(tmp.Name(), path)
+	return os.Rename(tmp.Name(), path) //nolint:gosec // G703: path is the operator's own --write flag.
 }
